@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import MeetingCard from '@/components/MeetingCard';
 import MeetingSearch from '@/components/MeetingSearch';
 import Pagination from '@/components/Pagination';
@@ -36,7 +37,15 @@ async function MeetingResults({ searchParams }: MeetingsPageProps) {
 export default function MeetingsPage({ searchParams }: MeetingsPageProps) {
   return (
     <div>
-      <h1 className="mb-6 text-3xl font-bold">All meetings</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold">All meetings</h1>
+        <Link
+          href="/meetings/new"
+          className="rounded bg-blue-900 px-4 py-2 text-white hover:bg-blue-800 print:hidden"
+        >
+          New meeting
+        </Link>
+      </div>
       <Suspense fallback={null}>
         <MeetingSearch />
       </Suspense>
