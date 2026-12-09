@@ -1,15 +1,13 @@
-import MeetingForm from '@/components/MeetingForm';
-import { createMeeting } from '@/lib/actions';
+import type { Metadata } from "next";
+import MeetingForm from "@/components/MeetingForm";
+import { createMeeting } from "@/lib/actions";
 
-export default async function NewMeetingPage() {
-  await connection();
+export const metadata: Metadata = {
+  title: "Create Meeting",
+  description: "Create and manage sacrament meeting schedules.",
+};
 
-  const session = await auth();
-
-  if (!session) {
-    redirect("/login");
-  }
-
+export default function NewMeetingPage() {
   return (
     <div>
       <h1 className="mb-6 text-3xl font-bold">Create meeting</h1>
